@@ -1,0 +1,120 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* list-style: none; */
+}
+/* Root variable */
+:root {
+  --color-primary: #ff5722;
+  --color-primary-light: #ff7a50;
+  --color-secondry-light: #fff6f2;
+  --color-secondry-dark: #ffa589;
+  --color-navbar: #f8f8f8;
+  --color-header: #000;
+  --color-body: #333333;
+  --color-white: #fff;
+  --avatar-size: 50px;
+}
+html {
+  font-size: 62.5%;
+}
+body {
+  color: var(--color-body);
+  font-size: 1.4rem;
+  line-height: 2rem;
+}
+/* typography */
+h3,
+h2,
+h1 {
+  color: var(--color-header);
+}
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+}
+@media screen and (min-width: 900px) {
+  body {
+    font-size: 1.8rem;
+    line-height: 3rem;
+  }
+  h1 {
+    font-size: 5rem;
+  }
+  h2 {
+    font-size: 3.5rem;
+    margin-bottom: 3rem;
+  }
+}
+/* container */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+/* BLOCKS */
+.block {
+  padding: 4rem 2rem;
+}
+@media screen and (min-width: 900px) {
+  .block {
+    padding: 6rem 2rem;
+  }
+}
+.block__heading {
+  margin-top: 6rem;
+}
+.select-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.select-control input[type="radio"] {
+  display: none;
+}
+.select-control {
+  cursor: pointer;
+  flex-grow: 1;
+}
+.select-control:not(:last-child) {
+  margin-left: 2rem;
+}
+.select-control label {
+  font-weight: 700;
+  width: 100%;
+  border: 2px solid #aaa;
+  display: block;
+  border-radius: 32px;
+  text-align: center;
+  padding: 1rem 2rem;
+  color: #444;
+  position: relative;
+  transition: all 0.3 ease-in-out;
+  cursor: pointer;
+}
+.select-control label::before {
+  position: absolute;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  content: " ";
+  width: 15px;
+  height: 15px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 2px #ccc;
+  border: 2px solid #fff;
+  transition: all 0.3 ease-in-out;
+}
+.select-control input[type="radio"]:checked + label {
+  color: #ff5722;
+  border: 2px solid var(--color-primary);
+}
+.select-control input[type="radio"]:checked + label::before {
+  box-shadow: 0 0 0 2px var(--color-primary);
+  background-color: var(--color-primary);
+}
